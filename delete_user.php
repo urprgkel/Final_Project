@@ -2,6 +2,12 @@
 include "auth.php";
 include "db.php";
 
+// only admin can delete
+if(!isAdmin($conn)){
+    header("Location: users.php");
+    exit();
+}
+
 // id comes from the link first, then from the Yes button
 $id = 0;
 if(isset($_GET['id'])){ $id = (int)$_GET['id']; }

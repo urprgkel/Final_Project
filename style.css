@@ -426,14 +426,60 @@ tr:hover td{ background:#f8faff; }
     .note{ margin-top:10px; }
 }
 
-/* green login page */
+/* ===== BLUE LOGIN THEME ===== */
+
 .login-page{
-    background: radial-gradient(circle at 15% 20%, #8A9A9A, transparent 45%),
-                radial-gradient(circle at 85% 80%, #8A9A9A, transparent 40%),
-                #022c22;
+    background:
+        radial-gradient(circle at 15% 20%, #1e40af, transparent 45%),
+        radial-gradient(circle at 85% 80%, #3b82f6, transparent 40%),
+        #0a152e;
 }
-.login-page input:focus{ border-color:#8A9A9A; }
-.login-page .show-btn{ color:#8A9A9A; }
-.login-page .logo path{ 8A9A9A; }
-.login-page .logo g rect:first-child{ fill:#8A9A9A; }
-.login-page .logo g rect:last-child{ fill:#8A9A9A; }
+
+/* Login header */
+.login-art{
+    background:linear-gradient(150deg, #12244a, #2563eb);
+}
+
+/* Login button */
+.login-page .login-btn{
+    background:linear-gradient(135deg, #2563eb, #1d4ed8);
+    color:#fff;
+    border:none;
+}
+
+.login-page .login-btn:hover{
+    background:linear-gradient(135deg, #1d4ed8, #1e40af);
+}
+
+/* Input focus */
+.login-page input:focus{
+    border-color:#2563eb;
+}
+
+/* Password eye icon */
+.login-page .show-btn{
+    color:#2563eb;
+}
+
+/* Remember checkbox */
+.login-page .remember input{
+    accent-color:#2563eb;
+}
+
+/* Logo */
+.login-page .logo path{
+    fill:#12244a;
+}
+
+.login-page .logo g rect:first-child{
+    fill:#60a5fa;
+}
+
+.login-page .logo g rect:last-child{
+    fill:#12244a;
+}
+
+/* Login card */
+.login-box{
+    box-shadow:0 30px 70px rgba(0,0,0,0.4);
+}

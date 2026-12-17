@@ -29,6 +29,7 @@ $recent = mysqli_query($conn, "SELECT * FROM medicines ORDER BY id DESC LIMIT 5"
 
 include "header.php";
 ?>
+    <div class="welcome">
     <p><?php echo date("l, F j, Y"); ?></p>
 </div>
 

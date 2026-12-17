@@ -425,3 +425,15 @@ tr:hover td{ background:#f8faff; }
     .login-form .show-btn{ top:9px; }
     .note{ margin-top:10px; }
 }
+
+/* green login page */
+.login-page{
+    background: radial-gradient(circle at 15% 20%, #047857, transparent 45%),
+                radial-gradient(circle at 85% 80%, #10b981, transparent 40%),
+                #022c22;
+}
+.login-page input:focus{ border-color:#059669; }
+.login-page .show-btn{ color:#059669; }
+.login-page .logo path{ fill:#064e3b; }
+.login-page .logo g rect:first-child{ fill:#34d399; }
+.login-page .logo g rect:last-child{ fill:#064e3b; }

@@ -72,8 +72,6 @@ if($_SERVER['REQUEST_METHOD'] == "POST"){
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Login - Pharmacy Inventory</title>
-
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -105,7 +103,6 @@ if($_SERVER['REQUEST_METHOD'] == "POST"){
     <!-- right side form -->
     <div class="login-form">
 
-        <p class="sub">Sign in to continue to your inventory</p>
 
         <?php if($error != ""){ ?>
             <div class="alert">
@@ -184,7 +181,7 @@ if($_SERVER['REQUEST_METHOD'] == "POST"){
 
         </form>
 
-        <p class="note">Authorized pharmacy staff only</p>
+        <p class="note">authorized user only</p>
 
     </div>
 

@@ -49,4 +49,14 @@ function getStatus($qty, $expiry){
 
     return $list;
 }
+
+// true if the logged in account is the admin
+function isAdmin($conn){
+    $stmt = mysqli_prepare($conn, "SELECT username FROM users WHERE id = ?");
+    mysqli_stmt_bind_param($stmt, "i", $_SESSION['user_id']);
+    mysqli_stmt_execute($stmt);
+    $user = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
+
+    return $user && strtolower($user['username']) == "admin";
+}
 ?>

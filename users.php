@@ -34,7 +34,7 @@ include "header.php";
 
             <?php if($row['id'] == $_SESSION['user_id']){ ?>
                 <span class="badge green">You</span>
-            <?php } else { ?>
+            <?php } else if(isAdmin($conn)) { ?>
                 <a href="delete_user.php?id=<?php echo $row['id']; ?>" class="btn small delete"><?php echo icon("trash"); ?> Delete</a>
             <?php } ?>
         </td>

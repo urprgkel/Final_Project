@@ -104,7 +104,9 @@ include "header.php";
         <td class="actions">
             <a href="edit_medicine.php?id=<?php echo $row['id']; ?>" class="btn small"><?php echo icon("edit"); ?> Edit</a>
 
-            <a href="delete_medicine.php?id=<?php echo $row['id']; ?>" class="btn small delete"><?php echo icon("trash"); ?> Delete</a>
+            <?php if(isAdmin($conn)){ ?>
+                <a href="delete_medicine.php?id=<?php echo $row['id']; ?>" class="btn small delete"><?php echo icon("trash"); ?> Delete</a>
+            <?php } ?>
         </td>
     </tr>
     <?php } ?>

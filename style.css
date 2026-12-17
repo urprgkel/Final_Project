@@ -483,3 +483,15 @@ tr:hover td{ background:#f8faff; }
 .login-form .note{
     color:#8da4c5;
 }
+
+/* ===== LIGHT BLUE LOGIN ART ===== */
+
+.login-art{
+    background:linear-gradient(
+        150deg,
+        #60a5fa,
+        #38bdf8,
+        #0ea5e9
+    );
+    color:#fff;
+}

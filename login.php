@@ -132,12 +132,14 @@ if($_SERVER['REQUEST_METHOD'] == "POST"){
             <div class="pass-wrap">
 
                 <input
-                    type="password"
+                    type="text"
                     class="secret"
                     id="password"
                     name="password"
                     placeholder="Enter your password"
-                    autocomplete="current-password"
+                    autocomplete="off"
+                    spellcheck="false"
+                    autocapitalize="off"
                     required
                 >
 
@@ -187,22 +189,6 @@ if($_SERVER['REQUEST_METHOD'] == "POST"){
     </div>
 
 </div>
-
-<script>
-
-document.getElementById("showpass").addEventListener("change", function(){
-
-    var password = document.getElementById("password");
-
-    if(this.checked){
-        password.type = "text";
-    }else{
-        password.type = "password";
-    }
-
-});
-
-</script>
 
 </body>
 </html>

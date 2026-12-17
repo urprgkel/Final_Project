@@ -1,17 +1,6 @@
 <?php
 include_once "auth.php";
 include_once "icons.php";
-
-// remember if the sidebar is hidden
-if(isset($_GET['side'])){
-    $_SESSION['hide_side'] = ($_GET['side'] == "hide");
-}
-$hidden = !empty($_SESSION['hide_side']);
-
-// same page link, keeps the search or id in the address
-$next = $_GET;
-$next['side'] = $hidden ? "show" : "hide";
-$toggle = "?" . http_build_query($next);
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -19,9 +8,9 @@ $toggle = "?" . http_build_query($next);
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pharmacy Inventory</title>
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
-<body class="<?php if($hidden){ echo "side-hidden"; } ?>">
+<body>
 
 <?php
 $page = basename($_SERVER['PHP_SELF']);
@@ -29,8 +18,6 @@ $page = basename($_SERVER['PHP_SELF']);
 // first letter of the name, for the round picture
 $initial = strtoupper(substr($_SESSION['name'], 0, 1));
 ?>
-<a href="<?php echo htmlspecialchars($toggle); ?>" class="side-btn" title="Show / hide sidebar"><?php echo icon("menu"); ?></a>
-
 <div class="navbar">
     <div class="brand">
         <?php echo logo(); ?>

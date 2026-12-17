@@ -1,62 +1,120 @@
 <?php
-$url = getenv("DATABASE_URL");
+include "auth.php";
+include "db.php";
 
-if (!$url) {
-    die("Database URL not found.");
+// get what the user typed / picked
+$search = isset($_GET['search']) ? trim($_GET['search']) : "";
+$form   = isset($_GET['form']) ? $_GET['form'] : "";
+$sort   = isset($_GET['sort']) ? $_GET['sort'] : "az";
+
+// only ASC or DESC can go in the query
+$order = ($sort == "za") ? "DESC" : "ASC";
+
+$like = "%" . $search . "%";
+
+if($form == ""){
+    $stmt = mysqli_prepare($conn, "SELECT * FROM medicines WHERE medicine_name LIKE ? ORDER BY medicine_name $order");
+    mysqli_stmt_bind_param($stmt, "s", $like);
+}else{
+    $stmt = mysqli_prepare($conn, "SELECT * FROM medicines WHERE medicine_name LIKE ? AND form = ? ORDER BY medicine_name $order");
+    mysqli_stmt_bind_param($stmt, "ss", $like, $form);
 }
+mysqli_stmt_execute($stmt);
+$result = mysqli_stmt_get_result($stmt);
 
-$db = parse_url($url);
-
-$host = $db["host"];
-$user = urldecode($db["user"]);
-$pass = urldecode($db["pass"]);
-$name = ltrim($db["path"], "/");
-$port = isset($db["port"]) ? $db["port"] : 3306;
-
-$conn = mysqli_connect($host, $user, $pass, $name, $port);
-
-if (!$conn) {
-    die("Database connection failed.");
-}
-
-mysqli_set_charset($conn, "utf8mb4");
-
-
-date_default_timezone_set("Asia/Manila");
-
-// para safe yung text pag dinisplay
-function clean($text){
-  return htmlspecialchars($text);
-}
-
-// status of a medicine, returns a list kasi puwedeng sabay (ex. low stock + expiring)
-function getStatus($qty, $expiry){
-    $today = date("Y-m-d");
-    $soon  = date("Y-m-d", strtotime("+30 days"));
-    $list = array();
-
-    if($expiry < $today){
-        $list["expired"] = "Expired";
-    } else if($expiry <= $soon){
-        $list["soon"] = "Expiring Soon";
-    }
-
-    if($qty == 0){
-        $list["low"] = "Out of Stock";
-    } else if($qty <= 10){
-        $list["low"] = "Low Stock";
-    }
-
-    return $list;
-}
-
-// true if the logged in account is the admin
-function isAdmin($conn){
-    $stmt = mysqli_prepare($conn, "SELECT username FROM users WHERE id = ?");
-    mysqli_stmt_bind_param($stmt, "i", $_SESSION['user_id']);
-    mysqli_stmt_execute($stmt);
-    $user = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
-
-    return $user && strtolower($user['username']) == "admin";
-}
+include "header.php";
 ?>
+
+<div class="panel">
+
+  <div class="panel-top">
+      <h2>Medicine Inventory</h2>
+      <a href="add_medicine.php" class="btn"><?php echo icon("plus"); ?> Add Medicine</a>
+  </div>
+
+  <form method="GET" class="filters">
+      <input type="text" name="search" placeholder="Search medicine..." value="<?php echo clean($search); ?>">
+
+      <select name="form">
+          <option value="">All forms</option>
+          <?php
+          $forms = array("Tablet","Capsule","Syrup","Injection","Ointment","Drops");
+          foreach($forms as $f){
+              $selected = ($form == $f) ? "selected" : "";
+              echo "<option $selected>$f</option>";
+          }
+          ?>
+      </select>
+
+      <select name="sort">
+          <option value="az">Name: A to Z</option>
+          <option value="za" <?php if($sort == "za"){ echo "selected"; } ?>>Name: Z to A</option>
+      </select>
+
+      <button type="submit" class="btn">Search</button>
+      <a href="medicines.php" class="cancel">Reset</a>
+  </form>
+
+  <table>
+    <thead>
+    <tr>
+        <th>Medicine Name</th>
+        <th>Form</th>
+        <th>Quantity</th>
+        <th>Expiry Date</th>
+        <th>Price</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <?php
+    $count = 0;
+    while($row = mysqli_fetch_assoc($result)){
+        $count++;
+        $status = getStatus($row['quantity'], $row['expiry_date']);
+
+        // row color, expired muna bago yung iba
+        $rowClass = "";
+        if(isset($status['expired'])){
+            $rowClass = "row-expired";
+        } else if(isset($status['soon'])){
+            $rowClass = "row-soon";
+        } else if(isset($status['low'])){
+            $rowClass = "row-low";
+        }
+    ?>
+    <tr class="item <?php echo $rowClass; ?>">
+        <td><b><?php echo clean($row['medicine_name']); ?></b></td>
+        <td><?php echo clean($row['form']); ?></td>
+        <td><?php echo $row['quantity']; ?></td>
+        <td><?php echo date("M d, Y", strtotime($row['expiry_date'])); ?></td>
+        <td>&#8369;<?php echo number_format($row['price'], 2); ?></td>
+        <td>
+            <?php
+            if(count($status) == 0){
+                echo "<span class='badge green'>Good</span>";
+            }
+            foreach($status as $type => $text){
+                echo "<span class='badge $type'>$text</span> ";
+            }
+            ?>
+        </td>
+        <td class="actions">
+            <a href="edit_medicine.php?id=<?php echo $row['id']; ?>" class="btn small"><?php echo icon("edit"); ?> Edit</a>
+
+            <?php if(isAdmin($conn)){ ?>
+                <a href="delete_medicine.php?id=<?php echo $row['id']; ?>" class="btn small delete"><?php echo icon("trash"); ?> Delete</a>
+            <?php } ?>
+        </td>
+    </tr>
+    <?php } ?>
+    </tbody>
+  </table>
+
+  <?php if($count == 0){ echo "<p class='empty'>No medicines found.</p>"; } ?>
+</div>
+
+
+<?php include "footer.php"; ?>

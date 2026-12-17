@@ -129,6 +129,11 @@ if($_SERVER['REQUEST_METHOD'] == "POST"){
             <div class="pass-wrap">
 
                 <input
+                    type="checkbox"
+                    id="showpass"
+                    class="hide-check"
+                >
+                <input
                     type="text"
                     class="secret"
                     id="password"
@@ -140,11 +145,6 @@ if($_SERVER['REQUEST_METHOD'] == "POST"){
                     required
                 >
 
-                <input
-                    type="checkbox"
-                    id="showpass"
-                    class="hide-check"
-                >
 
                 <label for="showpass" class="show-btn" title="Show / hide password">
 

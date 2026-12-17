@@ -426,60 +426,60 @@ tr:hover td{ background:#f8faff; }
     .note{ margin-top:10px; }
 }
 
-/* ===== BLUE LOGIN THEME ===== */
+/* ===== DARK BLUE LOGIN CARD ===== */
 
-.login-page{
-    background:
-        radial-gradient(circle at 15% 20%, #1e40af, transparent 45%),
-        radial-gradient(circle at 85% 80%, #3b82f6, transparent 40%),
-        #0a152e;
+.login-box{
+    background:linear-gradient(145deg,#172b52,#0f1f3d);
+    border:1px solid rgba(255,255,255,.12);
+    box-shadow:0 30px 70px rgba(0,0,0,.45);
 }
 
-/* Login header */
-.login-art{
-    background:linear-gradient(150deg, #12244a, #2563eb);
-}
-
-/* Login button */
-.login-page .login-btn{
-    background:linear-gradient(135deg, #2563eb, #1d4ed8);
+/* Login form */
+.login-form{
+    background:linear-gradient(145deg,#172b52,#0f1f3d);
     color:#fff;
-    border:none;
 }
 
-.login-page .login-btn:hover{
-    background:linear-gradient(135deg, #1d4ed8, #1e40af);
+/* Form subtitle */
+.login-form .sub{
+    color:#a9bddb;
+}
+
+/* Labels */
+.login-form label{
+    color:#e2eaf7;
+}
+
+/* Input fields */
+.login-form input{
+    background:#0a1933;
+    border:2px solid #294875;
+    color:#fff;
+}
+
+/* Input placeholder */
+.login-form input::placeholder{
+    color:#8da4c5;
 }
 
 /* Input focus */
-.login-page input:focus{
-    border-color:#2563eb;
+.login-form input:focus{
+    border-color:#3b82f6;
+    background:#12264a;
 }
 
-/* Password eye icon */
-.login-page .show-btn{
-    color:#2563eb;
+/* Remember username */
+.login-form .remember{
+    color:#dbeafe;
 }
 
-/* Remember checkbox */
-.login-page .remember input{
-    accent-color:#2563eb;
+/* Sign in button */
+.login-page .login-btn{
+    background:linear-gradient(135deg,#2563eb,#1d4ed8);
+    color:#fff;
 }
 
-/* Logo */
-.login-page .logo path{
-    fill:#12244a;
-}
-
-.login-page .logo g rect:first-child{
-    fill:#60a5fa;
-}
-
-.login-page .logo g rect:last-child{
-    fill:#12244a;
-}
-
-/* Login card */
-.login-box{
-    box-shadow:0 30px 70px rgba(0,0,0,0.4);
+/* Bottom note */
+.login-form .note{
+    color:#8da4c5;
 }

@@ -331,23 +331,3 @@ tr:hover td{ background:#f8fcfb; }
     .user-info{ background:rgba(255,255,255,.08); border-radius:18px; padding:12px; }
     .container{ margin:30px 0 30px 268px; max-width:none; }
 }
-
-
-/* ===== hide / show sidebar (computer only) ===== */
-.side-btn{ display:none; }
-
-@media (min-width:761px){
-    .side-btn{
-        display:flex; align-items:center; justify-content:center;
-        position:fixed; top:14px; left:288px; z-index:10;
-        width:40px; height:40px; border-radius:12px;
-        background:#fff; color:#0b4f4a;
-        box-shadow:0 4px 14px rgba(0,0,0,.12);
-    }
-    .side-btn .icon{ width:22px; height:22px; }
-    .container{ margin-top:66px; }
-
-    .side-hidden .navbar{ display:none; }
-    .side-hidden .side-btn{ left:20px; }
-    .side-hidden .container{ margin:66px auto 30px; max-width:1100px; }
-}

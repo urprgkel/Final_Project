@@ -7,8 +7,13 @@ $id = 0;
 if(isset($_GET['id'])){ $id = (int)$_GET['id']; }
 if(isset($_POST['id'])){ $id = (int)$_POST['id']; }
 
-// you can't delete your own account
-if($id == $_SESSION['user_id']){
+$stmt = mysqli_prepare($conn, "SELECT * FROM users WHERE id = ?");
+mysqli_stmt_bind_param($stmt, "i", $id);
+mysqli_stmt_execute($stmt);
+$row = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
+
+// no such user, or it's the admin (admin can't be removed)
+if(!$row || strtolower($row['username']) == "admin"){
     header("Location: users.php");
     exit();
 }
@@ -19,16 +24,12 @@ if(isset($_POST['yes'])){
     mysqli_stmt_bind_param($stmt, "i", $id);
     mysqli_stmt_execute($stmt);
 
-    header("Location: users.php");
-    exit();
-}
+    // deleted your own account? log out na
+    if($id == $_SESSION['user_id']){
+        header("Location: logout.php");
+        exit();
+    }
 
-$stmt = mysqli_prepare($conn, "SELECT * FROM users WHERE id = ?");
-mysqli_stmt_bind_param($stmt, "i", $id);
-mysqli_stmt_execute($stmt);
-$row = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
-
-if(!$row){
     header("Location: users.php");
     exit();
 }

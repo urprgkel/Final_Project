@@ -495,3 +495,15 @@ tr:hover td{ background:#f8faff; }
     );
     color:#fff;
 }
+
+/* FORCE LIGHT BLUE LOGIN CARD */
+.login-box .login-art {
+    background: linear-gradient(
+        150deg,
+        #93c5fd 0%,
+        #60a5fa 50%,
+        #38bdf8 100%
+    ) !important;
+
+    color: #ffffff !important;
+}

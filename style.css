@@ -389,3 +389,39 @@ tr:hover td{ background:#f8faff; }
 .logo path{ fill:#12244a; }
 .logo g rect:first-child{ fill:#60a5fa; }
 .logo g rect:last-child{ fill:#12244a; }
+
+
+/* ===== login page fits the screen, no scrolling ===== */
+.login-page{ min-height:100vh; min-height:100dvh; }
+
+/* phone */
+@media (max-width:760px){
+    .login-page{ padding:12px; }
+    .login-box{ min-height:0; }
+    .login-art{ padding:18px 22px; }
+    .login-art h1{ font-size:21px; margin-top:12px; }
+    .login-art p{ display:none; }
+    .login-form{ padding:18px 22px; }
+    .login-form h2{ font-size:22px; }
+    .login-form .sub{ margin:2px 0 14px; }
+    .login-form input{ padding:10px 12px; margin-bottom:10px; }
+    .login-form .pass-wrap input{ padding-right:55px; }
+    .login-form .show-btn{ top:10px; }
+    .login-form .remember input{ margin:0; }
+    .login-btn{ padding:11px; }
+    .note{ margin-top:12px; }
+}
+
+/* short screens (small laptop or landscape) */
+@media (min-width:761px) and (max-height:700px){
+    .login-page{ padding:10px; }
+    .login-box{ min-height:0; }
+    .login-art{ padding:22px 30px; }
+    .login-art h1{ font-size:26px; }
+    .pills{ display:none; }
+    .login-art p{ margin-top:8px; }
+    .login-form{ padding:22px 35px; }
+    .login-form input{ padding:9px 12px; margin-bottom:10px; }
+    .login-form .show-btn{ top:9px; }
+    .note{ margin-top:10px; }
+}

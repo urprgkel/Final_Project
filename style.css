@@ -82,7 +82,7 @@ body{
 .pass-wrap input{ padding-right:65px; }
 .login-btn{ width:100%; padding:14px; font-size:16px; margin-top:8px; }
 .note{ text-align:center; margin-top:22px; font-size:13px; color:#94a3b8; }
-
+.login-page .login-btn{ background:#059669; }
 
 /* ========== FORMS AND BUTTONS ========== */
 label{ display:block; font-size:14px; font-weight:600; margin-bottom:6px; }

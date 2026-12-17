@@ -181,7 +181,7 @@ if($_SERVER['REQUEST_METHOD'] == "POST"){
 
         </form>
 
-        <p class="note">BSIT GROUP 1 (authorized iser only)</p>
+        <p class="note">BSIT GROUP 1 (authorized user only)</p>
 
     </div>
 

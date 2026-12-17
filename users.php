@@ -32,8 +32,8 @@ include "header.php";
         <td class="actions">
             <a href="edit_user.php?id=<?php echo $row['id']; ?>" class="btn small"><?php echo icon("edit"); ?> Edit</a>
 
-            <?php if($row['id'] == $_SESSION['user_id']){ ?>
-                <span class="badge green">You</span>
+            <?php if(strtolower($row['username']) == "admin"){ ?>
+                <span class="badge green">Protected</span>
             <?php } else { ?>
                 <a href="delete_user.php?id=<?php echo $row['id']; ?>" class="btn small delete"><?php echo icon("trash"); ?> Delete</a>
             <?php } ?>

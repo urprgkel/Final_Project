@@ -18,8 +18,13 @@ $name = $row['name'];
 $username = $row['username'];
 $error = "";
 
-// admin username is locked, para hindi ma-delete pag pinalitan
-$isAdmin = (strtolower($row['username']) == "admin");
+// only admin can edit the admin account, and its username stays "admin"
+$adminRow = (strtolower($row['username']) == "admin");
+
+if($adminRow && !isAdmin($conn)){
+    header("Location: users.php");
+    exit();
+}
 
 if(isset($_POST['update'])){
 
@@ -27,7 +32,7 @@ if(isset($_POST['update'])){
     $username = trim($_POST['username']);
     $password = $_POST['password'];
 
-    if($isAdmin){ $username = $row['username']; }
+    if($adminRow){ $username = $row['username']; }
 
     // username must not belong to other user
     $stmt = mysqli_prepare($conn, "SELECT id FROM users WHERE username = ? AND id != ?");
@@ -77,7 +82,7 @@ include "header.php";
         <input type="text" name="name" value="<?php echo clean($name); ?>" maxlength="255" required>
 
         <label>Username</label>
-        <input type="text" name="username" value="<?php echo clean($username); ?>" maxlength="255" required <?php if($isAdmin){ echo "readonly"; } ?>>
+        <input type="text" name="username" value="<?php echo clean($username); ?>" maxlength="255" required <?php if($adminRow){ echo "readonly"; } ?>>
 
         <label>New Password</label>
         <input type="password" name="password" minlength="6" placeholder="leave blank to keep old password">

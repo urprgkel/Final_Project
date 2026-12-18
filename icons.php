@@ -13,7 +13,8 @@ function icon($name){
       "users"  => '<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 5a4 4 0 0 1 0 7M18 15c2.500 .5 4 2.500 4 6"/>',
       "alert"  => '<path d="M12 3L2 21h20zM12 10v5M12 18v.1"/>',
       "clock"  => '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>',
-      "menu"   => '<path d="M4 7h16M4 12h16M4 17h16"/>'
+      "menu"   => '<path d="M4 7h16M4 12h16M4 17h16"/>',
+      "close"  => '<path d="M6 6l12 12M18 6L6 18"/>'
     );
 
     return '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'.$icons[$name].'</svg>';

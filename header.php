@@ -15,7 +15,7 @@ include_once "icons.php";
 <?php
 $page = basename($_SERVER['PHP_SELF']);
 
-// first letter of the name, for the round picture
+// Dito kinukuha ang unang letra ng pangalan ng naka-login na user. Ipinapakita ito sa bilog na icon para madaling makilala kung aling account ang kasalukuyang gumagamit ng system.
 $initial = strtoupper(substr($_SESSION['name'], 0, 1));
 ?>
 <div class="navbar">

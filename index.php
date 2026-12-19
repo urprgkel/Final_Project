@@ -42,17 +42,17 @@ include "header.php";
 <section class="inventory-summary">
     <h2>Inventory Summary</h2>
     <div class="inventory-summary-cards">
-        <div class="inventory-summary-card">
-            <h3>Total Medicines</h3>
-            <p><?php echo $totalMeds; ?></p>
+        <div class="card">
+            <?php echo icon("pill"); ?>
+            <span>Total Medicines</span><h2><?php echo $totalMeds; ?></h2>
         </div>
-        <div class="inventory-summary-card">
-            <h3>Total Quantity</h3>
-            <p><?php echo number_format($totalQuantity); ?></p>
+        <div class="card sky">
+            <?php echo icon("box"); ?>
+            <span>Total Quantity</span><h2><?php echo number_format($totalQuantity); ?></h2>
         </div>
-        <div class="inventory-summary-card">
-            <h3>Inventory Value</h3>
-            <p>₱<?php echo number_format($inventoryValue, 2); ?></p>
+        <div class="card mint">
+            <?php echo icon("peso"); ?>
+            <span>Inventory Value</span><h2>&#8369;<?php echo number_format($inventoryValue, 2); ?></h2>
         </div>
     </div>
 </section>

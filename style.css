@@ -555,3 +555,40 @@ tr:hover td{ background:#f8faff; }
     .inventory-summary-card h3{ font-size:11px; }
     .inventory-summary-card p{ font-size:19px; }
 }
+
+
+/* ===== inventory summary: same style as the cards below, but nicer ===== */
+.inventory-summary > h2{ color:#12244a; font-size:22px; font-weight:700; margin-bottom:14px; }
+.inventory-summary-cards{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:18px; }
+
+.card{ transition:.2s; }
+.card:hover{ transform:translateY(-4px); box-shadow:0 12px 26px rgba(18,36,74,.14); }
+
+/* icon sits in a soft round box */
+.card > .icon{ box-sizing:content-box; padding:9px; border-radius:12px; background:#eaf2ff; width:26px; height:26px; right:16px; top:16px; }
+.card.warn > .icon{ background:#fff4e0; }
+.card.danger > .icon{ background:#ffe9ea; }
+.card.sky{ border-color:#0ea5e9; }
+.card.sky > .icon{ color:#0284c7; background:#e0f2fe; }
+.card.mint{ border-color:#10b981; }
+.card.mint > .icon{ color:#059669; background:#d9f7ea; }
+
+.card h2{ color:#12244a; word-break:break-word; }
+
+/* phone */
+@media (max-width:760px){
+    .inventory-summary-cards{ grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; }
+    .inventory-summary-cards .card:nth-child(3){ grid-column:1 / -1; }
+    .inventory-summary-cards .card{ padding:14px; }
+    .inventory-summary-cards .card h2{ font-size:26px; }
+    .card > .icon{ padding:6px; width:20px; height:20px; right:10px; top:10px; }
+
+    /* the 3 small cards fit in one row */
+    .cards{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:8px; }
+    .cards .card{ min-width:0; padding:12px 10px; }
+    .cards .card span{ font-size:11px; display:block; padding-right:30px; }
+    .cards .card h2{ font-size:26px; }
+}
+
+.inventory-summary-cards .card{ min-width:0; }
+.inventory-summary-cards .card span{ display:block; padding-right:42px; }

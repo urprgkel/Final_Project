@@ -502,62 +502,56 @@ tr:hover td{ background:#f8faff; }
     background: linear-gradient(
         150deg,
         #93c5fd 0%,
-        #60a5fa
+        #60a5fa 50%,
+        #38bdf8 100%
+    ) !important;
 
-/* Etong part na to yung para sa Inventory Summary. Inaayos nito yung pagitan ng heading at mga kahon na nagpapakita ng inventory information. */
-.inventory-summary{
-    margin-bottom:24px;
+    color: #ffffff !important;
 }
 
-/* Dito inaayos yung heading ng Inventory Summary, kasama yung kulay, laki, at pagitan nito sa mga kahon sa baba. */
-.inventory-summary > h2{
-    color:#16899b;
-    font-size:28px;
-    margin-bottom:18px;
-}
 
-/* Etong part na to yung nag-aayos sa tatlong kahon para magkakatabi sila at pantay ang pagitan. */
+/* Etong bahagi na to yung nagpapakita ng kabuuang bilang ng gamot, dami ng stock, at halaga ng lahat ng laman ng inventory. */
+.inventory-summary{ margin-bottom:24px; }
+.inventory-summary > h2{ color:#16899b; font-size:28px; margin-bottom:18px; }
 .inventory-summary-cards{
     display:grid;
     grid-template-columns:repeat(3, minmax(0, 1fr));
-    gap:20px;
+    gap:16px;
+    width:100%;
 }
-
-/* Dito inaayos yung mismong itsura ng bawat kahon, kasama yung background, border sa kaliwa, at shadow. */
 .inventory-summary-card{
     min-width:0;
-    padding:24px 28px;
+    padding:24px 22px;
     background:#e8f6fc;
     border-left:6px solid #16899b;
     border-radius:14px;
     box-shadow:0 4px 14px rgba(0,0,0,.04);
 }
-
-/* Etong part na to yung para sa pangalan ng bawat impormasyon na makikita sa loob ng kahon. */
 .inventory-summary-card h3{
     color:#24465a;
     font-size:18px;
-    margin-bottom:14px;
+    line-height:1.3;
+    margin:0 0 14px;
 }
-
-/* Dito naman inaayos yung malalaking numero para mas madaling makita yung bilang at halaga ng inventory. */
 .inventory-summary-card p{
     color:#16899b;
     font-size:34px;
     line-height:1.2;
     font-weight:700;
+    margin:0;
     overflow-wrap:anywhere;
 }
-
-/* Kapag cellphone ang gamit, ginagawa nitong magkakapatong yung tatlong kahon para hindi sila magsiksikan. */
 @media (max-width:760px){
-
-    .inventory-summary-cards{
-        grid-template-columns:1fr;
-    }
-
-    .inventory-summary > h2{
-        font-size:24px;
-    }
-
+    /* Pinagkakasya pa rin sa isang hanay ang tatlong kahon kahit cellphone ang gamit. */
+    .inventory-summary-cards{ grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; }
+    .inventory-summary-card{ padding:14px 10px; border-left-width:4px; border-radius:11px; }
+    .inventory-summary-card h3{ font-size:12px; line-height:1.3; margin-bottom:8px; }
+    .inventory-summary-card p{ font-size:22px; }
+    .inventory-summary > h2{ font-size:24px; }
+}
+@media (max-width:380px){
+    .inventory-summary-cards{ gap:6px; }
+    .inventory-summary-card{ padding:12px 7px; }
+    .inventory-summary-card h3{ font-size:11px; }
+    .inventory-summary-card p{ font-size:19px; }
 }

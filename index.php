@@ -59,10 +59,6 @@ include "header.php";
 
 <div class="cards">
     <div class="card">
-        <?php echo icon("pill"); ?>
-        <span>Total Medicines</span><h2><?php echo $totalMeds; ?></h2>
-    </div>
-    <div class="card">
         <?php echo icon("users"); ?>
         <span>Total Users</span><h2><?php echo $totalUsers; ?></h2>
     </div>

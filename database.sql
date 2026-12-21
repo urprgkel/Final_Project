@@ -24,7 +24,4 @@ INSERT INTO users (name, username, password) VALUES
 
 -- sample medicines (you can delete these)
 INSERT INTO medicines (medicine_name, form, quantity, expiry_date, price) VALUES
-('Paracetamol 500mg', 'Tablet', 250, '2028-03-15', 2.50),
-('Amoxicillin 500mg', 'Capsule', 8, '2027-08-01', 8.75),
-('Cetirizine 10mg', 'Tablet', 90, '2027-01-05', 5.00),
-('Ambroxol 30mg/5ml', 'Syrup', 34, '2026-10-20', 65.00);
+('Paracetamol 500mg', 'Tablet', 250, '2028-03-15', 2.50);

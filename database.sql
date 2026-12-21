@@ -15,8 +15,7 @@ CREATE TABLE medicines (
   form VARCHAR(255) NOT NULL,
   quantity INT NOT NULL,
   expiry_date DATE NOT NULL,
-  price DECIMAL(10,2) NOT NULL,
-  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+  price DECIMAL(10,2) NOT NULL
 );
 
 -- first account  ->  username: admin   password: admin123

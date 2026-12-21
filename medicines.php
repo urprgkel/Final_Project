@@ -6,6 +6,7 @@ include "db.php";
 $search = isset($_GET['search']) ? trim($_GET['search']) : "";
 $form   = isset($_GET['form']) ? $_GET['form'] : "";
 $sort   = isset($_GET['sort']) ? $_GET['sort'] : "az";
+$only   = isset($_GET['status']) ? $_GET['status'] : "";   // from the dashboard links
 
 // only ASC or DESC can go in the query
 $order = ($sort == "za") ? "DESC" : "ASC";
@@ -32,7 +33,12 @@ include "header.php";
       <a href="add_medicine.php" class="btn"><?php echo icon("plus"); ?> Add Medicine</a>
   </div>
 
+  <?php if($only != ""){ ?>
+      <p class="sub-text">Showing: <b><?php echo clean($only); ?></b> &nbsp; <a href="medicines.php">Show all</a></p>
+  <?php } ?>
+
   <form method="GET" class="filters">
+      <input type="hidden" name="status" value="<?php echo clean($only); ?>">
       <input type="text" name="search" placeholder="Search medicine..." value="<?php echo clean($search); ?>">
 
       <select name="form">
@@ -72,8 +78,19 @@ include "header.php";
     <?php
     $count = 0;
     while($row = mysqli_fetch_assoc($result)){
-        $count++;
         $status = getStatus($row['quantity'], $row['expiry_date']);
+
+        // show only the status picked on the dashboard
+        $keep = true;
+        if($only == "expired"){ $keep = isset($status['expired']); }
+        else if($only == "soon"){ $keep = isset($status['soon']); }
+        else if($only == "out"){ $keep = ($row['quantity'] == 0); }
+        else if($only == "low"){ $keep = ($row['quantity'] > 0 && isset($status['low'])); }
+        else if($only == "good"){ $keep = (count($status) == 0); }
+
+        if(!$keep){ continue; }
+
+        $count++;
 
         // row color, expired muna bago yung iba
         $rowClass = "";

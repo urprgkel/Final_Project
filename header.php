@@ -8,7 +8,7 @@ include_once "icons.php";
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pharmacy Inventory</title>
-  <link rel="stylesheet" href="style.css?v=22">
+  <link rel="stylesheet" href="style.css?v=30">
 </head>
 <body>
 
@@ -32,7 +32,8 @@ $initial = strtoupper(substr($_SESSION['name'], 0, 1));
             <p class="menu-title">MAIN MENU</p>
 
             <a href="index.php" class="<?php if($page=="index.php") echo "active"; ?>"><span class="ico"><?php echo icon("home"); ?></span> Dashboard</a>
-            <a href="medicines.php" class="<?php if(strpos($page,"medicine") !== false) echo "active"; ?>"><span class="ico"><?php echo icon("pill"); ?></span> Medicines</a>
+            <a href="medicines.php" class="<?php if(strpos($page,"medicine") !== false) echo "active"; ?>"><span class="ico"><?php echo icon("pill"); ?></span> Medicine Inventory</a>
+            <a href="reports.php" class="<?php if($page=="reports.php") echo "active"; ?>"><span class="ico"><?php echo icon("chart"); ?></span> Reports</a>
             <a href="users.php" class="<?php if(strpos($page,"user") !== false) echo "active"; ?>"><span class="ico"><?php echo icon("users"); ?></span> User Accounts</a>
         </div>
 

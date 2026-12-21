@@ -503,6 +503,7 @@ tr:hover td{ background:#f8faff; }
         150deg,
         #93c5fd 0%,
         #60a5fa 50%,
+        #60a5fa 50%,
         #38bdf8 100%
     ) !important;
 
@@ -592,3 +593,123 @@ tr:hover td{ background:#f8faff; }
 
 .inventory-summary-cards .card{ min-width:0; }
 .inventory-summary-cards .card span{ display:block; padding-right:42px; }
+
+
+/* =====================================================
+   DASHBOARD V2
+   ===================================================== */
+
+/* sidebar: active page is a blue pill */
+.links a.active{ background:#2563eb; color:#fff; box-shadow:0 8px 18px rgba(37,99,235,.4); }
+.links a.active .ico{ background:rgba(255,255,255,.18); color:#fff; }
+
+/* top bar: welcome, bell, date */
+.topbar{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; margin-bottom:22px; }
+.topbar h1{ font-size:26px; color:#12244a; line-height:1.2; }
+.topbar p{ color:#64748b; font-size:13px; margin-top:2px; }
+.top-right{ display:flex; align-items:center; gap:12px; }
+.bell{
+    position:relative; width:44px; height:44px; border-radius:50%;
+    background:#fff; color:#2563eb;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 4px 14px rgba(18,36,74,.08);
+}
+.bell .icon{ width:22px; height:22px; }
+.bell .dot{
+    position:absolute; top:-5px; right:-4px;
+    min-width:19px; height:19px; padding:0 5px;
+    border-radius:10px; background:#ef4444; color:#fff;
+    font-size:11px; font-weight:700;
+    display:flex; align-items:center; justify-content:center;
+}
+.date-pill{ background:#fff; padding:11px 18px; border-radius:24px; font-size:13px; box-shadow:0 4px 14px rgba(18,36,74,.08); }
+
+/* four cards on top */
+.cards{ display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:18px; margin-bottom:22px; }
+.cards .card{ min-width:0; padding:20px 22px; }
+.cards .card span{ display:block; padding-right:52px; font-size:14px; }
+.cards .card h2{ font-size:30px; }
+.card.plain{ border-top-color:transparent; }
+
+/* two columns under the cards */
+.dash-cols{ display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:20px; align-items:start; }
+.stack{ display:flex; flex-direction:column; gap:20px; min-width:0; }
+
+.panel h3{ font-size:18px; color:#12244a; margin-bottom:4px; }
+.sub-text{ color:#64748b; font-size:14px; margin-bottom:14px; }
+.panel-head{ display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px; }
+.panel-head h3{ margin:0; }
+
+/* bars */
+.bar-row{ display:grid; grid-template-columns:130px minmax(0,1fr) 56px; align-items:center; gap:12px; padding:6px 0; font-size:14px; }
+.bar-row span{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.bar{ height:10px; border-radius:6px; background:#edf1f7; overflow:hidden; }
+.bar i{ display:block; height:100%; border-radius:6px; background:linear-gradient(90deg,#3b82f6,#2563eb); }
+.bar-row b{ text-align:right; }
+
+/* donut chart (no javascript) */
+.status-wrap{ display:flex; align-items:center; gap:28px; flex-wrap:wrap; }
+.donut{ width:170px; height:170px; border-radius:50%; position:relative; flex-shrink:0; }
+.donut-hole{
+    position:absolute; inset:30px; border-radius:50%; background:#fff;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+}
+.donut-hole b{ font-size:30px; color:#12244a; line-height:1; }
+.donut-hole span{ font-size:12px; color:#64748b; margin-top:4px; }
+.legend{ flex:1; min-width:190px; }
+.legend div{ display:flex; align-items:center; gap:10px; padding:9px 0; border-bottom:1px solid #edf1f7; font-size:14px; }
+.legend div:last-child{ border-bottom:none; }
+.legend i{ width:10px; height:10px; border-radius:50%; flex-shrink:0; }
+.legend b{ margin-left:auto; }
+
+/* alerts */
+.alerts-panel{ background:#fdecee; border-left:4px solid #ef4444; }
+.alerts-panel h3{ display:flex; align-items:center; gap:8px; margin-bottom:14px; }
+.alerts-panel h3 .icon{ color:#e11d48; }
+.alert-items{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px; }
+.alert-item{ display:flex; gap:12px; align-items:flex-start; }
+.alert-ico{ width:46px; height:46px; border-radius:12px; flex-shrink:0; display:flex; align-items:center; justify-content:center; }
+.alert-ico .icon{ width:22px; height:22px; }
+.alert-ico.red{ background:#fbd3d6; color:#dc2626; }
+.alert-ico.pink{ background:#fbc9d0; color:#be123c; }
+.alert-ico.yellow{ background:#fdecb0; color:#d97706; }
+.alert-item b{ display:block; font-size:14px; color:#12244a; }
+.alert-item small{ display:block; color:#64748b; margin:2px 0 6px; }
+.alert-item a{ color:#2563eb; font-size:13px; font-weight:600; text-decoration:none; }
+.alert-item a:hover{ text-decoration:underline; }
+
+/* lists */
+.row-item{ display:flex; justify-content:space-between; align-items:center; gap:12px; padding:13px 0; border-bottom:1px solid #edf1f7; }
+.row-item:last-child{ border-bottom:none; }
+.row-item b, .recent-item b{ display:block; color:#12244a; font-size:16px; }
+.row-item small, .recent-item small{ display:block; color:#64748b; font-size:14px; }
+.days{ color:#c2410c; font-weight:700; font-size:14px; white-space:nowrap; }
+
+.recent-item{ display:flex; gap:14px; padding:14px 0; border-bottom:1px solid #edf1f7; }
+.recent-item:last-child{ border-bottom:none; }
+.recent-ico{ width:46px; height:46px; border-radius:12px; background:#eaf2ff; color:#2563eb; flex-shrink:0; display:flex; align-items:center; justify-content:center; }
+.recent-ico .icon{ width:22px; height:22px; }
+
+/* laptop that is not so wide */
+@media (max-width:1250px){
+    .cards{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+    .dash-cols{ grid-template-columns:minmax(0,1fr); }
+}
+
+/* phone */
+@media (max-width:760px){
+    .topbar h1{ font-size:21px; }
+    .cards{ grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; }
+    .cards .card{ padding:14px; }
+    .cards .card span{ font-size:12px; padding-right:34px; }
+    .cards .card h2{ font-size:22px; }
+    .alert-items{ grid-template-columns:minmax(0,1fr); }
+    .bar-row{ grid-template-columns:90px minmax(0,1fr) 46px; gap:8px; }
+    .status-wrap{ justify-content:center; }
+    .legend{ min-width:100%; }
+    .row-item b, .recent-item b{ font-size:15px; }
+}
+
+/* menu labels stay on one line */
+.links a{ font-size:13.5px; gap:10px; white-space:nowrap; }
+.btn{ white-space:nowrap; }
